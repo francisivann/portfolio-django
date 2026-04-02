@@ -1,0 +1,37 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}About — Francis Ivan Cornelia{% endblock %}
+{% block content %}
+
+<section class="about-hero">
+  <div class="about-img-wrap">
+    {% if profile and profile.photo %}
+      <img src="{{ profile.photo.url }}" alt="{{ profile.name }}" />
+    {% else %}
+      <div style="width:100%;height:100%;min-height:400px;display:flex;align-items:center;justify-content:center;background:var(--light);color:var(--stone);font-size:6rem;">
+        <i class="bi bi-person-bounding-box"></i>
+      </div>
+    {% endif %}
+    <div class="about-img-overlay">"Every frame tells a story worth telling."</div>
+  </div>
+
+  <div class="about-text">
+    <span class="eyebrow">About Me</span>
+    <h1 class="section-heading">{{ profile.name|default:"Francis Ivan Cornelia" }}</h1>
+    <hr class="rule">
+    <p class="about-body">{{ profile.about|default:"A passionate visual artist with a love for photography and graphic design, dedicated to creating meaningful visual experiences." }}</p>
+
+    {% if profile and profile.career_goals %}
+    <div class="about-goal-box">
+      <div class="about-goal-label">Career Goals</div>
+      <div class="about-goal-text">{{ profile.career_goals }}</div>
+    </div>
+    {% endif %}
+
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+      <a href="{% url 'projects' %}" class="btn-crimson">View My Work <i class="bi bi-arrow-right"></i></a>
+      <a href="{% url 'contact' %}" class="btn-outline">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

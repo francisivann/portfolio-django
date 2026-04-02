@@ -1,0 +1,57 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Projects — Francis Ivan Cornelia{% endblock %}
+{% block content %}
+
+<section class="section-pad">
+  <div class="container">
+    <span class="eyebrow">Portfolio</span>
+    <h1 class="section-heading">My Projects</h1>
+    <hr class="rule">
+    <p class="section-lead">Photography, graphic design, and visual storytelling across various styles and subjects.</p>
+
+    <div class="filter-row">
+      <a href="{% url 'projects' %}" class="filter-pill {% if not active_filter %}active{% endif %}">All</a>
+      {% for val, label in project_types %}
+      <a href="{% url 'projects' %}?type={{ val }}" class="filter-pill {% if active_filter == val %}active{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="projects-masonry">
+      {% for project in projects %}
+      <div class="p-card">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+        {% else %}
+          <div class="p-placeholder">
+            {% if project.project_type == 'portrait' %}<i class="bi bi-person-square"></i>
+            {% elif project.project_type == 'landscape' %}<i class="bi bi-image"></i>
+            {% elif project.project_type == 'event' %}<i class="bi bi-camera-video"></i>
+            {% elif project.project_type == 'graphic' %}<i class="bi bi-brush"></i>
+            {% elif project.project_type == 'product' %}<i class="bi bi-box"></i>
+            {% else %}<i class="bi bi-camera"></i>{% endif %}
+          </div>
+        {% endif %}
+        <div class="p-info">
+          <div class="p-type">{{ project.get_project_type_display }}</div>
+          <div class="p-title">{{ project.title }}</div>
+          <div class="p-desc">{{ project.description|truncatewords:18 }}</div>
+          <div class="p-tools">
+            {% for tool in project.get_tools_list %}
+            <span class="p-tool">{{ tool }}</span>
+            {% endfor %}
+          </div>
+          {% if project.external_link %}
+          <a href="{{ project.external_link }}" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;margin-top:.75rem;font-size:.78rem;color:var(--crimson);font-weight:500;">
+            <i class="bi bi-box-arrow-up-right"></i> View Project
+          </a>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div style="color:var(--muted);font-style:italic;padding:2rem 0;grid-column:1/-1;">No projects added yet. Add them from the admin panel.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Francis Ivan Cornelia{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Fraunces:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}" />
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ── Top Navbar ──────────────────────────────────────────────────────────── -->
+<nav class="navbar" id="mainNav">
+  <div class="nav-inner">
+    <a href="{% url 'home' %}" class="nav-brand">
+      <span class="brand-f">F</span>rancis <span class="brand-dot">·</span> Ivan
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+      <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+      <li><a href="{% url 'projects' %}" class="{% if request.resolver_match.url_name == 'projects' %}active{% endif %}">Projects</a></li>
+      <li><a href="{% url 'skills' %}" class="{% if request.resolver_match.url_name == 'skills' %}active{% endif %}">Skills</a></li>
+      <li><a href="{% url 'education' %}" class="{% if request.resolver_match.url_name == 'education' %}active{% endif %}">Education</a></li>
+      <li><a href="{% url 'contact' %}" class="nav-cta {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a></li>
+    </ul>
+
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <button class="drawer-close" id="drawerClose"><i class="bi bi-x-lg"></i></button>
+  <ul>
+    <li><a href="{% url 'home' %}">Home</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+    <li><a href="{% url 'projects' %}">Projects</a></li>
+    <li><a href="{% url 'skills' %}">Skills</a></li>
+    <li><a href="{% url 'education' %}">Education</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+  </ul>
+  <div class="drawer-socials">
+    {% if profile and profile.instagram %}<a href="{{ profile.instagram }}" target="_blank"><i class="bi bi-instagram"></i></a>{% endif %}
+    {% if profile and profile.facebook %}<a href="{{ profile.facebook }}" target="_blank"><i class="bi bi-facebook"></i></a>{% endif %}
+    {% if profile and profile.flickr %}<a href="{{ profile.flickr }}" target="_blank"><i class="bi bi-camera2"></i></a>{% endif %}
+    {% if profile and profile.email %}<a href="mailto:{{ profile.email }}"><i class="bi bi-envelope"></i></a>{% endif %}
+  </div>
+</div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<!-- ── Flash Messages ──────────────────────────────────────────────────────── -->
+{% if messages %}
+<div class="flash-stack">
+  {% for message in messages %}
+  <div class="flash flash-{{ message.tags }}">
+    <i class="bi {% if 'success' in message.tags %}bi-check-circle{% elif 'error' in message.tags %}bi-x-circle{% else %}bi-info-circle{% endif %}"></i>
+    {{ message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- ── Page ────────────────────────────────────────────────────────────────── -->
+<main>{% block content %}{% endblock %}</main>
+
+<!-- ── Footer ─────────────────────────────────────────────────────────────── -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="brand-f">F</span>rancis Ivan Cornelia
+      <p>Graphics &amp; Photography</p>
+    </div>
+    <div class="footer-nav">
+      <a href="{% url 'about' %}">About</a>
+      <a href="{% url 'projects' %}">Projects</a>
+      <a href="{% url 'skills' %}">Skills</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+    <div class="footer-social">
+      {% if profile and profile.instagram %}<a href="{{ profile.instagram }}" target="_blank"><i class="bi bi-instagram"></i></a>{% endif %}
+      {% if profile and profile.facebook %}<a href="{{ profile.facebook }}" target="_blank"><i class="bi bi-facebook"></i></a>{% endif %}
+      {% if profile and profile.flickr %}<a href="{{ profile.flickr }}" target="_blank"><i class="bi bi-camera2"></i></a>{% endif %}
+      {% if profile and profile.email %}<a href="mailto:{{ profile.email }}"><i class="bi bi-envelope"></i></a>{% endif %}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <small>&copy; {% now "Y" %} Francis Ivan Cornelia. All rights reserved.</small>
+    <small>Built with Django</small>
+  </div>
+</footer>
+
+{% load static %}
+<script src="{% static 'portfolio/js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

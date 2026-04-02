@@ -1,0 +1,35 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Skills — Francis Ivan Cornelia{% endblock %}
+{% block content %}
+
+<section class="section-pad">
+  <div class="container">
+    <span class="eyebrow">Expertise</span>
+    <h1 class="section-heading">Skills &amp; Tools</h1>
+    <hr class="rule">
+    <p class="section-lead">Photography, graphic design, and editing tools I've mastered through practice and passion.</p>
+
+    <div class="skills-wrap">
+      {% for category, skill_list in skills_by_category.items %}
+      <div>
+        <div class="skill-cat-label">{{ category }}</div>
+        {% for skill in skill_list %}
+        <div class="skill-row">
+          <div class="skill-top">
+            <span>{{ skill.name }}</span>
+            <span class="skill-pct">{{ skill.proficiency }}%</span>
+          </div>
+          <div class="skill-track">
+            <div class="skill-bar" data-pct="{{ skill.proficiency }}"></div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% empty %}
+      <div style="color:var(--muted);font-style:italic;">No skills added yet. Use the admin panel to add them.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

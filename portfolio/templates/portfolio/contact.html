@@ -1,0 +1,78 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Contact — Francis Ivan Cornelia{% endblock %}
+{% block content %}
+
+<section class="section-pad">
+  <div class="container">
+    <span class="eyebrow">Get In Touch</span>
+    <h1 class="section-heading">Let's Work Together</h1>
+    <hr class="rule">
+
+    <div class="contact-wrap" style="margin-top:3rem;">
+
+      <!-- Left: Info -->
+      <div>
+        <h2 class="contact-info-title">Have a project in mind? Let's <em>talk.</em></h2>
+        <p style="color:var(--muted);font-size:.95rem;line-height:1.8;margin-bottom:2rem;">
+          Whether it's portrait photography, event coverage, or a graphic design project — I'd love to hear about it. Fill out the form and I'll get back to you promptly.
+        </p>
+
+        {% if profile and profile.email %}
+        <a href="mailto:{{ profile.email }}" class="contact-detail">
+          <i class="bi bi-envelope-fill"></i> {{ profile.email }}
+        </a>
+        {% endif %}
+        {% if profile and profile.instagram %}
+        <a href="{{ profile.instagram }}" target="_blank" class="contact-detail">
+          <i class="bi bi-instagram"></i> Instagram
+        </a>
+        {% endif %}
+        {% if profile and profile.facebook %}
+        <a href="{{ profile.facebook }}" target="_blank" class="contact-detail">
+          <i class="bi bi-facebook"></i> Facebook
+        </a>
+        {% endif %}
+        {% if profile and profile.flickr %}
+        <a href="{{ profile.flickr }}" target="_blank" class="contact-detail">
+          <i class="bi bi-camera2"></i> Flickr / Portfolio
+        </a>
+        {% endif %}
+
+
+      </div>
+
+      <!-- Right: Form -->
+      <div>
+        <form method="post" action="{% url 'contact' %}">
+          {% csrf_token %}
+          <div class="f-group">
+            <label class="f-label" for="id_name">Full Name</label>
+            {{ form.name }}
+            {% if form.name.errors %}<div class="f-error">{{ form.name.errors.0 }}</div>{% endif %}
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="id_email">Email Address</label>
+            {{ form.email }}
+            {% if form.email.errors %}<div class="f-error">{{ form.email.errors.0 }}</div>{% endif %}
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="id_subject">Subject</label>
+            {{ form.subject }}
+            {% if form.subject.errors %}<div class="f-error">{{ form.subject.errors.0 }}</div>{% endif %}
+          </div>
+          <div class="f-group">
+            <label class="f-label" for="id_message">Message</label>
+            {{ form.message }}
+            {% if form.message.errors %}<div class="f-error">{{ form.message.errors.0 }}</div>{% endif %}
+          </div>
+          <button type="submit" class="btn-crimson" style="width:100%;justify-content:center;padding:1rem;">
+            Send Message <i class="bi bi-send-fill"></i>
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
