@@ -12,9 +12,9 @@ except ImportError:
 
 SECRET_KEY = 'django-insecure-change-this-in-production-use-a-long-random-string'
 
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['franciscornelia.pythonanywhere.com']
+ALLOWED_HOSTS = ['127.0.0.1','franciscornelia.pythonanywhere.com']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
